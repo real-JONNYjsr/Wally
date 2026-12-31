@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#081122">
+  <meta name="theme-color" content="#070b14">
   <meta name="description" content="A hand-picked wallpaper gallery with a surprise-me pick and one-tap downloads.">
   <title>Joshan Wallpaper Collection</title>
   <link rel="icon" type="image/svg+xml"
@@ -17,67 +17,53 @@
     rel="stylesheet">
   <style>
     :root {
-      /* Material Expressive-inspired multi-tone blue gradient palette */
+      /* Dark Liquid Glassmorphism palette */
       --md-primary: #8cc4ff;
       --md-on-primary: #06182c;
       --md-primary-container: #1b4978;
       --md-on-primary-container: #d8ecff;
 
-      --md-secondary: #68a4e6;
-      --md-on-secondary: #061526;
-      --md-secondary-container: #143254;
-      --md-on-secondary-container: #cde4ff;
+      --md-secondary: #a58cff;
+      --md-on-secondary: #12082e;
+      --md-secondary-container: #261d4d;
+      --md-on-secondary-container: #e4dcff;
 
       --md-tertiary: #7fd4f7;
       --md-on-tertiary: #061924;
 
-      --md-surface: #070d18;
-      --md-surface-container-low: rgba(11, 20, 36, .82);
-      --md-surface-container: rgba(14, 26, 46, .88);
-      --md-surface-container-high: rgba(19, 34, 60, .92);
-      --md-surface-container-highest: rgba(26, 45, 78, .95);
-      --md-on-surface: #e6f0ff;
-      --md-on-surface-variant: #9ab3d4;
-      --md-outline: rgba(140, 196, 255, .24);
+      --md-surface: #070b14;
+      --md-surface-container-low: rgba(12, 18, 34, .56);
+      --md-surface-container: rgba(15, 23, 42, .64);
+      --md-surface-container-high: rgba(20, 30, 54, .74);
+      --md-surface-container-highest: rgba(28, 42, 72, .84);
+      --md-on-surface: #eef4ff;
+      --md-on-surface-variant: #a8bddb;
+      --md-outline: color-mix(in srgb, var(--md-primary) 26%, rgba(255, 255, 255, .24));
 
-      /* ---------- Glass tokens (Tadami-inspired frosted look) ----------
-       Every floating surface (topbar, chips, buttons, cards, dialog) pulls
-       from this shared set: a faint tinted-white fill, a bright hairline
-       border that reads as a glass rim catching light, a soft inner sheen
-       along the top edge, and a heavier blur+saturate than the old flat
-       panels used. The green identity stays in --md-primary; these tokens
-       just control how "glassy" every surface built from it looks. */
-      /* ---------- Glass tokens (Tadami-inspired frosted look) ----------
-       Every floating surface (topbar, chips, buttons, cards, dialog) pulls
-       from this shared set: a translucent tinted fill, a bright hairline
-       border that reads as a glass rim catching light, a soft inner sheen
-       along the top edge, and a heavier blur+saturate than the old flat
-       panels used. The tint is mixed from --md-primary rather than a
-       fixed color, so every glass surface — including the wallpaper
-       lightbox — recolors along with the active color filter instead of
-       staying stuck on the default green. */
-      --glass-fill: color-mix(in srgb, var(--md-primary) 11%, transparent);
-      --glass-fill-strong: color-mix(in srgb, var(--md-primary) 19%, transparent);
-      --glass-fill-soft: color-mix(in srgb, var(--md-primary) 6%, transparent);
-      --glass-border: color-mix(in srgb, var(--md-primary) 22%, rgba(255, 255, 255, .32));
-      --glass-border-soft: color-mix(in srgb, var(--md-primary) 14%, rgba(255, 255, 255, .16));
-      --glass-sheen: inset 0 1px 0 rgba(255, 255, 255, .22), inset 0 0 0 1px rgba(255, 255, 255, .04);
-      --glass-blur: blur(30px) saturate(1.6);
-      --glass-blur-sm: blur(18px) saturate(1.5);
-      --glow-primary: 0 10px 34px rgba(4, 6, 3, .42), 0 0 0 1px color-mix(in srgb, var(--md-primary) 10%, transparent);
-      --glass-fill-opaque: linear-gradient(165deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 45%), color-mix(in srgb, var(--theme-bg-2) 84%, var(--md-primary) 8%);
+      /* ---------- Dark Liquid Glass tokens ----------
+       Translucent smoked-glass fills with bright top/left specular edges
+       and chromatic bottom refraction over a deep dark liquid backdrop. */
+      --glass-fill: linear-gradient(155deg, rgba(255, 255, 255, .13), rgba(255, 255, 255, .04) 60%, rgba(255, 255, 255, .08));
+      --glass-fill-strong: linear-gradient(155deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .06) 58%, rgba(255, 255, 255, .11));
+      --glass-fill-soft: rgba(255, 255, 255, .06);
+      --glass-border: rgba(255, 255, 255, .28);
+      --glass-border-soft: rgba(255, 255, 255, .16);
+      --glass-sheen: inset 0 1.5px 1px rgba(255, 255, 255, .38), inset 1.5px 0 1px rgba(255, 255, 255, .18), inset 0 -1.5px 2px color-mix(in srgb, var(--md-primary) 22%, rgba(0, 0, 0, .35)), inset 0 0 18px rgba(255, 255, 255, .06);
+      --glass-blur: blur(26px) saturate(1.9) contrast(1.05);
+      --glass-blur-sm: blur(18px) saturate(1.75) contrast(1.03);
+      --glow-primary: 0 16px 42px rgba(0, 0, 0, .48), 0 4px 12px rgba(0, 0, 0, .30);
+      --glass-fill-opaque: linear-gradient(155deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .05) 58%, rgba(255, 255, 255, .10));
 
-      /* Dynamic color-filter atmosphere. Default is a layered blue gradient
-       until a specific color filter is selected. */
-      --theme-glow-1: rgba(56, 152, 255, .22);
-      --theme-glow-2: rgba(28, 96, 214, .18);
-      --theme-bg-1: #060b16;
-      --theme-bg-2: #0d1d38;
-      --theme-bg-3: #050a14;
-      --theme-header-bg: rgba(10, 20, 38, .90);
-      --theme-header-border: rgba(140, 196, 255, .14);
-      --theme-scrim-top: rgba(5, 10, 20, .62);
-      --theme-scrim-bottom: rgba(6, 12, 24, .84);
+      /* Dynamic dark liquid atmosphere */
+      --theme-glow-1: rgba(88, 156, 255, .34);
+      --theme-glow-2: rgba(176, 118, 255, .28);
+      --theme-bg-1: #060a14;
+      --theme-bg-2: #0d162c;
+      --theme-bg-3: #050811;
+      --theme-header-bg: rgba(12, 18, 34, .45);
+      --theme-header-border: rgba(255, 255, 255, .18);
+      --theme-scrim-top: rgba(5, 8, 16, .34);
+      --theme-scrim-bottom: rgba(5, 8, 16, .58);
 
       --shape-xs: 10px;
       --shape-sm: 18px;
@@ -87,9 +73,9 @@
       --shape-expressive: 28px;
       --shape-full: 999px;
 
-      --elev-1: 0 2px 10px rgba(18, 22, 13, .18);
-      --elev-2: 0 8px 28px rgba(18, 22, 13, .24);
-      --elev-3: 0 18px 50px rgba(10, 13, 8, .34);
+      --elev-1: 0 4px 14px rgba(0, 0, 0, .32);
+      --elev-2: 0 10px 30px rgba(0, 0, 0, .40);
+      --elev-3: 0 20px 52px rgba(0, 0, 0, .52);
 
       --spring: cubic-bezier(.22, 1.35, .36, 1);
       --standard: cubic-bezier(.2, 0, 0, 1);
@@ -135,11 +121,64 @@
       font-optical-sizing: auto;
       -webkit-font-smoothing: antialiased;
       background:
-        radial-gradient(circle at 18% 15%, var(--theme-glow-1), transparent 30%),
-        radial-gradient(circle at 85% 30%, var(--theme-glow-2), transparent 32%),
+        radial-gradient(circle at 18% 15%, var(--theme-glow-1), transparent 42%),
+        radial-gradient(circle at 85% 30%, var(--theme-glow-2), transparent 44%),
         linear-gradient(145deg, var(--theme-bg-1), var(--theme-bg-2) 48%, var(--theme-bg-3));
       overflow-x: hidden;
       transition: background .65s ease, color .35s ease;
+    }
+
+    /* Fluid pastel liquid orbs drifting behind the frosted glass */
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -4;
+      pointer-events: none;
+      border-radius: 50%;
+      filter: blur(72px);
+      will-change: transform;
+    }
+
+    body::before {
+      width: 56vw;
+      height: 56vw;
+      max-width: 720px;
+      max-height: 720px;
+      top: -14vh;
+      left: -10vw;
+      background: radial-gradient(circle, var(--theme-glow-1), transparent 68%);
+      animation: liquidDriftA 18s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      width: 52vw;
+      height: 52vw;
+      max-width: 680px;
+      max-height: 680px;
+      bottom: -16vh;
+      right: -8vw;
+      background: radial-gradient(circle, var(--theme-glow-2), transparent 68%);
+      animation: liquidDriftB 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes liquidDriftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(8vw, 6vh, 0) scale(1.08); }
+      100% { transform: translate3d(3vw, 12vh, 0) scale(.96); }
+    }
+
+    @keyframes liquidDriftB {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-9vw, -5vh, 0) scale(1.1); }
+      100% { transform: translate3d(-4vw, -11vh, 0) scale(.94); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      body::before,
+      body::after {
+        animation: none;
+      }
     }
 
     /* Ambient wallpaper behind the whole interface */
@@ -149,8 +188,8 @@
       z-index: -3;
       background-position: center;
       background-size: cover;
-      opacity: .40;
-      filter: blur(34px) saturate(.72);
+      opacity: .34;
+      filter: blur(40px) saturate(1.1);
       transform: scale(1.08);
       transition: background-image .8s ease, opacity .5s ease;
     }
@@ -161,8 +200,7 @@
       z-index: -2;
       pointer-events: none;
       background:
-        linear-gradient(180deg, var(--theme-scrim-top), var(--theme-scrim-bottom)),
-        radial-gradient(circle at 50% 20%, transparent 0 25%, rgba(5, 7, 5, .42) 100%);
+        linear-gradient(180deg, var(--theme-scrim-top), var(--theme-scrim-bottom));
     }
 
     button {
@@ -337,7 +375,7 @@
       border-radius: 18px;
       background: var(--glass-fill-opaque);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, .5), var(--glass-sheen);
+      box-shadow: 0 16px 40px rgba(24, 38, 68, .16), var(--glass-sheen);
       backdrop-filter: blur(30px) saturate(1.6);
       -webkit-backdrop-filter: blur(30px) saturate(1.6);
       animation: dialog-in .2s var(--spring);
@@ -471,14 +509,14 @@
     }
 
     .color-chip.is-active .color-chip-count {
-      color: #fff;
-      opacity: .75;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, .35)
+      color: var(--md-on-primary);
+      opacity: .85;
+      text-shadow: none;
     }
 
     .color-chip.is-active .color-chip-swatch {
-      border-color: rgba(23, 26, 18, .4);
-      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .15), 0 0 0 3px rgba(23, 26, 18, .14);
+      border-color: rgba(255, 255, 255, .75);
+      box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08), 0 0 0 3px rgba(255, 255, 255, .32);
     }
 
     /* Shown in the track while colors are still being sampled; reuses the
@@ -488,9 +526,9 @@
       height: 38px;
       border-radius: var(--shape-full);
       background: linear-gradient(110deg,
-          rgba(17, 20, 14, .78) 30%,
-          rgba(58, 70, 38, .55) 50%,
-          rgba(17, 20, 14, .78) 70%);
+          rgba(255, 255, 255, .06) 30%,
+          rgba(255, 255, 255, .14) 50%,
+          rgba(255, 255, 255, .06) 70%);
       background-size: 200% 100%;
       animation: shimmer 1.6s ease-in-out infinite;
     }
@@ -544,6 +582,19 @@
         border-color .3s var(--standard);
       content-visibility: auto;
       contain-intrinsic-size: 320px 340px;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      border-radius: inherit;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, .75),
+        inset 1px 0 0 rgba(255, 255, 255, .35),
+        inset 0 -1px 0 rgba(255, 255, 255, .22);
     }
 
     .card.visible {
@@ -802,9 +853,9 @@
       min-height: 0;
       border-radius: var(--shape-lg);
       background: linear-gradient(110deg,
-          rgba(17, 20, 14, .78) 30%,
-          rgba(58, 70, 38, .55) 50%,
-          rgba(17, 20, 14, .78) 70%);
+          rgba(255, 255, 255, .06) 30%,
+          rgba(255, 255, 255, .14) 50%,
+          rgba(255, 255, 255, .06) 70%);
       background-size: 200% 100%;
       animation: shimmer 1.6s ease-in-out infinite;
     }
@@ -982,7 +1033,14 @@
         padding: 6px 11px 6px 6px;
         gap: 6px;
         background: var(--glass-fill-opaque);
-        box-shadow: 0 8px 22px rgba(0, 0, 0, .4), var(--glass-sheen);
+        box-shadow: 0 8px 22px rgba(24, 38, 68, .12), var(--glass-sheen);
+      }
+
+      .color-strip .color-chip.is-active {
+        background: linear-gradient(165deg, color-mix(in srgb, var(--md-primary) 100%, white 18%), var(--md-primary) 65%);
+        color: var(--md-on-primary);
+        border-color: rgba(255, 255, 255, .65);
+        box-shadow: 0 8px 22px color-mix(in srgb, var(--md-primary) 34%, transparent), inset 0 1px 0 rgba(255, 255, 255, .55);
       }
 
       .color-strip .color-chip-label {
@@ -1127,7 +1185,7 @@
       border-radius: 22px;
       background: var(--glass-fill-opaque);
       border: 1px solid var(--glass-border);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, .5), var(--glass-sheen);
+      box-shadow: 0 16px 40px rgba(24, 38, 68, .16), var(--glass-sheen);
       backdrop-filter: blur(30px) saturate(1.6);
       -webkit-backdrop-filter: blur(30px) saturate(1.6);
       animation: dialog-in .25s var(--spring);
@@ -1213,9 +1271,9 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      background: rgba(20, 23, 15, .64);
-      backdrop-filter: blur(22px) saturate(.8);
-      -webkit-backdrop-filter: blur(22px) saturate(.8);
+      background: rgba(5, 8, 16, .66);
+      backdrop-filter: blur(26px) saturate(1.2);
+      -webkit-backdrop-filter: blur(26px) saturate(1.2);
       animation: fade-in .2s ease;
     }
 
@@ -1242,8 +1300,8 @@
       border: 1px solid var(--glass-border);
       border-radius: 32px;
       box-shadow:
-        0 18px 50px rgba(0, 0, 0, .4),
-        0 0 45px color-mix(in srgb, var(--md-primary) 12%, transparent),
+        0 24px 64px rgba(24, 38, 68, .18),
+        0 0 45px color-mix(in srgb, var(--md-primary) 16%, transparent),
         var(--glass-sheen);
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
@@ -2330,17 +2388,17 @@
       .scrim {
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
-        background: color-mix(in srgb, var(--md-primary-container) 12%, rgba(10, 12, 9, .90));
+        background: color-mix(in srgb, var(--md-primary-container) 12%, rgba(6, 10, 20, .92));
         transition: background .45s ease;
       }
 
       .dialog {
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
-        background: color-mix(in srgb, var(--md-primary-container) 58%, #171a14 42%);
-        border-color: color-mix(in srgb, var(--md-primary) 34%, transparent);
+        background: color-mix(in srgb, var(--md-primary-container) 42%, rgba(12, 18, 34, .92));
+        border-color: rgba(255, 255, 255, .24);
         box-shadow:
-          0 18px 50px rgba(0, 0, 0, .42),
+          0 18px 50px rgba(0, 0, 0, .48),
           0 0 42px color-mix(in srgb, var(--md-primary) 16%, transparent);
         transition: background .5s ease, border-color .5s ease, box-shadow .5s ease;
       }
@@ -2383,8 +2441,9 @@
       display: grid;
       place-items: center;
       background:
-        radial-gradient(circle at 50% 42%, rgba(199, 211, 154, .12), transparent 30%),
-        linear-gradient(145deg, #0b0d0a, #151912 52%, #090b08);
+        radial-gradient(circle at 24% 28%, rgba(88, 156, 255, .26), transparent 44%),
+        radial-gradient(circle at 78% 72%, rgba(176, 118, 255, .22), transparent 46%),
+        linear-gradient(145deg, #060a14, #0d162c 52%, #050811);
       opacity: 1;
       visibility: visible;
       transition: opacity .7s cubic-bezier(.2, 0, 0, 1), visibility .7s;
@@ -2412,9 +2471,12 @@
       display: grid;
       place-items: center;
       border-radius: 26px;
-      background: #c7d39a;
-      color: #171a12;
-      box-shadow: 0 18px 55px rgba(0, 0, 0, .35), 0 0 0 1px rgba(228, 233, 210, .12);
+      background: rgba(255, 255, 255, .14);
+      color: #eef4ff;
+      border: 1px solid rgba(255, 255, 255, .32);
+      backdrop-filter: blur(24px) saturate(1.7);
+      -webkit-backdrop-filter: blur(24px) saturate(1.7);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .42), inset 0 1.5px 0 rgba(255, 255, 255, .45);
       animation: introLogoPop .9s cubic-bezier(.22, 1.35, .36, 1) .08s both;
     }
 
@@ -2425,7 +2487,7 @@
 
     .site-intro-title {
       margin: 0;
-      color: #eef1e4;
+      color: #eef4ff;
       font-size: clamp(24px, 4vw, 34px);
       line-height: 1;
       font-weight: 650;
@@ -2434,7 +2496,7 @@
 
     .site-intro-subtitle {
       margin: 0;
-      color: #aeb69a;
+      color: #a8bddb;
       font-size: 14px;
       letter-spacing: .02em;
     }
@@ -2445,7 +2507,7 @@
       margin-top: 4px;
       overflow: hidden;
       border-radius: 999px;
-      background: rgba(199, 211, 154, .15);
+      background: rgba(140, 196, 255, .18);
     }
 
     .site-intro-loader::after {
@@ -2454,7 +2516,7 @@
       width: 42%;
       height: 100%;
       border-radius: inherit;
-      background: #c7d39a;
+      background: #8cc4ff;
       transform: translateX(-120%);
       animation: introLoader 1s cubic-bezier(.2, 0, 0, 1) .25s forwards;
     }
@@ -4372,55 +4434,55 @@
      */
     const FILTER_THEMES = {
       red: {
-        primary: '#e0483e', onPrimary: '#fff5f3', primaryContainer: '#6b2924',
-        onPrimaryContainer: '#ffe0dc', secondary: '#c56b62',
-        secondaryContainer: '#42201d', outline: 'rgba(224,72,62,.28)',
-        glow1: 'rgba(224,72,62,.17)', glow2: 'rgba(166,52,45,.12)',
-        bg1: '#100b0a', bg2: '#1b1110', bg3: '#0c0908'
+        primary: '#f06b62', onPrimary: '#ffffff', primaryContainer: '#5c211d',
+        onPrimaryContainer: '#ffe0dc', secondary: '#e88b84',
+        secondaryContainer: '#3d1916', outline: 'rgba(240,107,98,.32)',
+        glow1: 'rgba(224,62,62,.42)', glow2: 'rgba(168,32,54,.34)',
+        bg1: '#26080a', bg2: '#3b0e13', bg3: '#180507'
       },
       orange: {
-        primary: '#e08a3e', onPrimary: '#1c1209', primaryContainer: '#70431f',
-        onPrimaryContainer: '#ffe2c5', secondary: '#c87531',
-        secondaryContainer: '#452814', outline: 'rgba(224,138,62,.28)',
-        glow1: 'rgba(224,138,62,.17)', glow2: 'rgba(180,91,36,.12)',
-        bg1: '#110d09', bg2: '#1c1510', bg3: '#0c0907'
+        primary: '#f09c54', onPrimary: '#1c1005', primaryContainer: '#613714',
+        onPrimaryContainer: '#ffe4cc', secondary: '#e08944',
+        secondaryContainer: '#3d220d', outline: 'rgba(240,156,84,.32)',
+        glow1: 'rgba(235,128,46,.42)', glow2: 'rgba(184,78,24,.34)',
+        bg1: '#261306', bg2: '#3a1e0a', bg3: '#180c04'
       },
       yellow: {
-        primary: '#e0c93e', onPrimary: '#191609', primaryContainer: '#6b5d1d',
-        onPrimaryContainer: '#fff0a8', secondary: '#c7ad35',
-        secondaryContainer: '#403912', outline: 'rgba(224,201,62,.28)',
-        glow1: 'rgba(224,201,62,.17)', glow2: 'rgba(170,148,38,.12)',
-        bg1: '#110f09', bg2: '#1c1910', bg3: '#0c0b07'
+        primary: '#ebd254', onPrimary: '#1a1604', primaryContainer: '#594d14',
+        onPrimaryContainer: '#fff3ba', secondary: '#d4b842',
+        secondaryContainer: '#38300c', outline: 'rgba(235,210,84,.32)',
+        glow1: 'rgba(230,196,48,.38)', glow2: 'rgba(176,138,24,.30)',
+        bg1: '#221c05', bg2: '#342c09', bg3: '#161203'
       },
       green: {
-        primary: '#6cbf5c', onPrimary: '#0c170b', primaryContainer: '#315c2a',
-        onPrimaryContainer: '#d7f2ce', secondary: '#5aa54d',
-        secondaryContainer: '#203a1c', outline: 'rgba(108,191,92,.28)',
-        glow1: 'rgba(108,191,92,.17)', glow2: 'rgba(71,145,61,.12)',
-        bg1: '#0a100a', bg2: '#111b11', bg3: '#080c08'
+        primary: '#78cf69', onPrimary: '#081807', primaryContainer: '#264d21',
+        onPrimaryContainer: '#d7f5d0', secondary: '#62b554',
+        secondaryContainer: '#183315', outline: 'rgba(120,207,105,.32)',
+        glow1: 'rgba(84,196,92,.40)', glow2: 'rgba(42,148,108,.32)',
+        bg1: '#07210d', bg2: '#0e3618', bg3: '#051408'
       },
       blue: {
-        primary: '#4c7fe0', onPrimary: '#f5f8ff', primaryContainer: '#294779',
-        onPrimaryContainer: '#dbe7ff', secondary: '#5f91e5',
-        secondaryContainer: '#1d3153', outline: 'rgba(76,127,224,.28)',
-        glow1: 'rgba(76,127,224,.17)', glow2: 'rgba(54,91,166,.12)',
-        bg1: '#090d13', bg2: '#101722', bg3: '#080b10'
+        primary: '#72a8ff', onPrimary: '#06162c', primaryContainer: '#1f3e70',
+        onPrimaryContainer: '#dceaff', secondary: '#8cb8ff',
+        secondaryContainer: '#162b4f', outline: 'rgba(114,168,255,.32)',
+        glow1: 'rgba(78,148,255,.44)', glow2: 'rgba(48,104,214,.34)',
+        bg1: '#071429', bg2: '#0e2447', bg3: '#050c1a'
       },
       purple: {
-        primary: '#8a5ce0', onPrimary: '#fbf7ff', primaryContainer: '#4b3279',
-        onPrimaryContainer: '#eadcff', secondary: '#9b70df',
-        secondaryContainer: '#30204d', outline: 'rgba(138,92,224,.28)',
-        glow1: 'rgba(138,92,224,.17)', glow2: 'rgba(100,65,169,.12)',
-        bg1: '#0d0a12', bg2: '#17111e', bg3: '#09070c'
+        primary: '#a884ff', onPrimary: '#13082e', primaryContainer: '#3e2770',
+        onPrimaryContainer: '#ece4ff', secondary: '#c0a2ff',
+        secondaryContainer: '#281a4a', outline: 'rgba(168,132,255,.32)',
+        glow1: 'rgba(164,108,255,.44)', glow2: 'rgba(196,86,224,.34)',
+        bg1: '#18092b', bg2: '#291247', bg3: '#0f061c'
       }
     };
 
     const DEFAULT_THEME = {
       primary: '#8cc4ff', onPrimary: '#06182c', primaryContainer: '#1b4978',
-      onPrimaryContainer: '#d8ecff', secondary: '#68a4e6',
-      secondaryContainer: '#143254', outline: 'rgba(140,196,255,.24)',
-      glow1: 'rgba(56,152,255,.22)', glow2: 'rgba(28,96,214,.18)',
-      bg1: '#060b16', bg2: '#0d1d38', bg3: '#050a14'
+      onPrimaryContainer: '#d8ecff', secondary: '#a58cff',
+      secondaryContainer: '#261d4d', outline: 'rgba(140,196,255,.26)',
+      glow1: 'rgba(88,156,255,.34)', glow2: 'rgba(176,118,255,.28)',
+      bg1: '#060a14', bg2: '#0d162c', bg3: '#050811'
     };
 
     function applyColorTheme(key) {
@@ -4441,22 +4503,22 @@
       root.style.setProperty('--theme-bg-2', theme.bg2);
       root.style.setProperty('--theme-bg-3', theme.bg3);
 
-      // Keep the header and page atmosphere in the same color family.
+      // Keep the header and page atmosphere in the dark shade of the active color.
       root.style.setProperty(
         '--theme-header-bg',
-        `color-mix(in srgb, ${theme.primary} 9%, ${theme.bg2} 91%)`
+        `color-mix(in srgb, ${theme.primary} 12%, rgba(12, 14, 22, .42))`
       );
       root.style.setProperty(
         '--theme-header-border',
-        `color-mix(in srgb, ${theme.primary} 18%, transparent)`
+        `rgba(255, 255, 255, .20)`
       );
       root.style.setProperty(
         '--theme-scrim-top',
-        `color-mix(in srgb, ${theme.bg1} 72%, #050605 28%)`
+        `color-mix(in srgb, ${theme.bg1} 45%, transparent)`
       );
       root.style.setProperty(
         '--theme-scrim-bottom',
-        `color-mix(in srgb, ${theme.bg3} 86%, #030403 14%)`
+        `color-mix(in srgb, ${theme.bg3} 65%, transparent)`
       );
 
       document.body.dataset.colorTheme = key || 'default';
